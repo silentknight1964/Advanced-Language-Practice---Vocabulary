@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Vocabulary Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============ COLOR SCHEMES ============ */
+:root{
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,0.06), 0 1px 1px rgba(16,24,40,0.04);
+  --shadow-md: 0 4px 12px rgba(16,24,40,0.08), 0 2px 4px rgba(16,24,40,0.05);
+  --shadow-lg: 0 12px 32px rgba(16,24,40,0.14);
+}
+
+body[data-scheme="royal-blue"]{
+  --bg:#EEF2FA; --surface:#FFFFFF; --surface-alt:#F5F7FC;
+  --text:#12172B; --text-muted:#4B5568;
+  --primary:#24439E; --primary-dark:#182E70; --primary-contrast:#FFFFFF;
+  --accent:#FFC734; --accent-contrast:#241B00;
+  --border:#D7DEEE; --border-strong:#B9C4DE;
+  --success:#1E8E5A; --success-bg:#E6F6EC; --success-border:#B7E4C9;
+  --error:#C1352B; --error-bg:#FBEAE9; --error-border:#F0C3BF;
+  --focus-ring:#24439E;
+}
+body[data-scheme="navy-lemon"]{
+  --bg:#E9EDF6; --surface:#FFFFFF; --surface-alt:#F0F3FA;
+  --text:#0B1B33; --text-muted:#48536A;
+  --primary:#0B2A63; --primary-dark:#071B42; --primary-contrast:#FFFFFF;
+  --accent:#F5E400; --accent-contrast:#151200;
+  --border:#CBD5E5; --border-strong:#A9B8D2;
+  --success:#1D7A4C; --success-bg:#E3F5EA; --success-border:#B4E1C6;
+  --error:#B3261E; --error-bg:#FAE7E5; --error-border:#EBBFBB;
+  --focus-ring:#0B2A63;
+}
+body[data-scheme="cobalt-sun"]{
+  --bg:#EAF0FF; --surface:#FFFFFF; --surface-alt:#F2F6FF;
+  --text:#0E1526; --text-muted:#4A5568;
+  --primary:#1450E0; --primary-dark:#0E39A8; --primary-contrast:#FFFFFF;
+  --accent:#FFB100; --accent-contrast:#1F1500;
+  --border:#D3DEF7; --border-strong:#AFC3F2;
+  --success:#187A46; --success-bg:#E4F6EC; --success-border:#B7E4C9;
+  --error:#BB2A22; --error-bg:#FAE8E6; --error-border:#EEC1BC;
+  --focus-ring:#1450E0;
+}
+body[data-scheme="midnight-blue"]{
+  --bg:#0B1220; --surface:#111A2E; --surface-alt:#16223B;
+  --text:#EAF0FB; --text-muted:#9DAEC7;
+  --primary:#5B8DEF; --primary-dark:#3E6BD1; --primary-contrast:#08101F;
+  --accent:#FFD23F; --accent-contrast:#231900;
+  --border:#28374F; --border-strong:#37496A;
+  --success:#3FCE84; --success-bg:#0F2A1E; --success-border:#1C4A34;
+  --error:#FF6B62; --error-bg:#391616; --error-border:#5A2323;
+  --focus-ring:#5B8DEF;
+}
+body[data-scheme="steel-blue"]{
+  --bg:#0E1418; --surface:#141C22; --surface-alt:#19232B;
+  --text:#E7EEF2; --text-muted:#93A6B2;
+  --primary:#57A0D4; --primary-dark:#3A7CB0; --primary-contrast:#08121A;
+  --accent:#FFD447; --accent-contrast:#221900;
+  --border:#24323C; --border-strong:#334652;
+  --success:#4ADE94; --success-bg:#0F2A1E; --success-border:#1C4A33;
+  --error:#FF7A70; --error-bg:#341313; --error-border:#552323;
+  --focus-ring:#57A0D4;
+}
+
+/* ============ FONT SETS ============ */
+body[data-font="serif-classic"]{ --font-head:'Lora',Georgia,serif; --font-body:'Lora',Georgia,serif; --tracking:0; }
+body[data-font="serif-editorial"]{ --font-head:'Source Serif 4',Georgia,serif; --font-body:'Source Serif 4',Georgia,serif; --tracking:0; }
+body[data-font="serif-elegant"]{ --font-head:'Playfair Display',Georgia,serif; --font-body:'PT Serif',Georgia,serif; --tracking:0.2px; }
+body[data-font="sans-modern"]{ --font-head:'Inter',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif; --tracking:0; }
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; min-height:100vh;
+  background:var(--bg); color:var(--text);
+  font-family:var(--font-body); letter-spacing:var(--tracking);
+  transition:background .25s ease, color .25s ease;
+}
+h1,h2,h3{ font-family:var(--font-head); margin:0 0 .4em; font-weight:700; }
+p{ margin:0 0 .8em; line-height:1.55; }
+::selection{ background:var(--accent); color:var(--accent-contrast); }
+:focus-visible{ outline:3px solid var(--focus-ring); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+
+#app{ min-height:100vh; display:flex; flex-direction:column; }
+
+/* ============ TOP BAR ============ */
+#topbar{
+  display:none; align-items:center; justify-content:space-between;
+  gap:16px; padding:14px 24px; background:var(--surface);
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40;
+  box-shadow:var(--shadow-sm);
+}
+#topbar.visible{ display:flex; }
+#topbar::after{ content:""; }
+.topbar-left{ display:flex; align-items:center; gap:12px; min-width:0; }
+.topbar-brand{ font-family:var(--font-head); font-weight:700; font-size:1.05rem; white-space:nowrap; color:var(--primary); }
+.topbar-brand span{ color:var(--accent-contrast); background:var(--accent); padding:1px 7px; border-radius:5px; font-size:.72em; margin-left:6px; vertical-align:2px; }
+.topbar-mid{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.topbar-stat{ display:flex; flex-direction:column; line-height:1.2; }
+.topbar-stat .label{ font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); font-family:var(--font-body); }
+.topbar-stat .value{ font-size:1.05rem; font-weight:700; font-variant-numeric:tabular-nums; }
+#topbarTimer{ color:var(--primary); }
+.topbar-right{ display:flex; align-items:center; gap:10px; }
+
+/* ============ LAYOUT ============ */
+main{ flex:1; display:flex; justify-content:center; padding:32px 20px 80px; }
+.screen{ display:none; width:100%; max-width:880px; animation:fadeIn .45s cubic-bezier(.2,.7,.3,1); }
+.screen.active{ display:block; }
+@keyframes fadeIn{
+  0%{ opacity:0; transform:translateY(18px) scale(.98); clip-path:inset(0 0 100% 0); }
+  55%{ opacity:1; clip-path:inset(0 0 0% 0); }
+  100%{ opacity:1; transform:none; clip-path:inset(0 0 0% 0); }
+}
+
+.center-col{ max-width:520px; margin:6vh auto 0; text-align:center; }
+.eyebrow{ text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; color:var(--primary); font-weight:700; font-family:var(--font-body); margin-bottom:10px; }
+.hero-title{ font-size:2.1rem; margin-bottom:6px; }
+.hero-sub{ color:var(--text-muted); font-size:1rem; margin-bottom:28px; }
+.rule{ height:3px; width:64px; background:var(--accent); border-radius:2px; margin:0 auto 26px; }
+
+/* ============ CARD ============ */
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm); padding:26px 28px; margin-bottom:22px;
+}
+
+/* ============ FORM ELEMENTS ============ */
+.field-label{ display:block; font-size:.82rem; font-weight:600; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; }
+.text-field{
+  width:100%; padding:13px 16px; font-size:1.05rem; font-family:var(--font-body);
+  border:1.5px solid var(--border-strong); border-radius:var(--radius-md); background:var(--surface-alt); color:var(--text);
+}
+.text-field:focus{ border-color:var(--primary); background:var(--surface); }
+
+.btn{
+  font-family:var(--font-body); font-weight:600; font-size:.98rem; letter-spacing:var(--tracking);
+  padding:12px 22px; border-radius:var(--radius-md); border:1.5px solid transparent; cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+.btn-primary{ background:var(--primary); color:var(--primary-contrast); box-shadow:var(--shadow-sm); }
+.btn-primary:hover:not(:disabled){ background:var(--primary-dark); }
+.btn-accent{ background:var(--accent); color:var(--accent-contrast); }
+.btn-accent:hover:not(:disabled){ filter:brightness(0.95); }
+.btn-ghost{ background:transparent; color:var(--primary); border-color:var(--border-strong); }
+.btn-ghost:hover:not(:disabled){ background:var(--surface-alt); }
+.btn-block{ width:100%; }
+.btn-row{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; border:1.5px solid var(--border-strong);
+  background:var(--surface); color:var(--primary); font-size:1.2rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+#settingsToggle{ position:fixed; top:18px; right:18px; z-index:60; box-shadow:var(--shadow-md); }
+
+/* ============ DROPZONE ============ */
+.dropzone{
+  border:2px dashed var(--border-strong); border-radius:var(--radius-lg); padding:40px 24px; text-align:center;
+  cursor:pointer; background:var(--surface-alt); transition:border-color .15s ease, background .15s ease;
+}
+.dropzone.drag{ border-color:var(--primary); background:var(--bg); }
+.dropzone .dz-icon{ font-size:2rem; margin-bottom:10px; }
+.dropzone .dz-text{ font-weight:600; }
+.dropzone .dz-sub{ color:var(--text-muted); font-size:.88rem; margin-top:4px; }
+
+.preview-box{ margin-top:22px; }
+.preview-title{ font-size:1.3rem; }
+.preview-meta{ color:var(--text-muted); font-size:.9rem; margin-bottom:14px; }
+.preview-meta span{ margin-right:14px; }
+
+.exercise-picker{ margin:18px 0 22px; }
+.exercise-picker-head{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.exercise-picker-actions{ display:flex; gap:12px; }
+.btn-link{ background:none; border:none; padding:0; color:var(--primary); font-weight:600; font-size:.82rem; cursor:pointer; text-decoration:underline; font-family:var(--font-body); }
+.exercise-picker-list{
+  display:flex; flex-direction:column; gap:6px; max-height:280px; overflow-y:auto;
+  border:1px solid var(--border); border-radius:var(--radius-md); padding:6px; background:var(--surface-alt);
+}
+.exercise-picker-item{
+  display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-sm);
+  background:var(--surface); border:1px solid var(--border);
+}
+.exercise-picker-item input{ width:18px; height:18px; accent-color:var(--primary); flex-shrink:0; }
+.exercise-picker-item label{ flex:1; cursor:pointer; font-size:.94rem; }
+.exercise-picker-item .picker-count{ color:var(--text-muted); font-size:.78rem; }
+.exercise-picker-file{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:9px 10px 5px; color:var(--primary); font-size:.82rem; font-weight:800;
+  border-bottom:1px solid var(--border);
+}
+.exercise-picker-file span{ color:var(--text-muted); font-size:.72rem; font-weight:500; }
+
+/* ============ NAV PILLS ============ */
+#exerciseNav{
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; padding:14px;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+}
+.nav-pill{
+  font-size:.82rem; font-weight:600; padding:7px 14px; border-radius:20px; border:1.5px solid var(--border-strong);
+  background:var(--surface-alt); color:var(--text); cursor:pointer; font-family:var(--font-body);
+}
+.nav-pill.checked{ background:var(--success-bg); border-color:var(--success-border); color:var(--success); }
+.nav-pill.active{ box-shadow:0 0 0 2px var(--primary); border-color:var(--primary); }
+
+.exercise-pager{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:10px 16px; margin-bottom:18px;
+}
+.pager-label{ font-weight:700; font-size:.92rem; color:var(--text-muted); text-align:center; flex:1; }
+.exercise-pager .btn{ padding:9px 16px; font-size:.88rem; flex-shrink:0; }
+
+/* ============ EXERCISE CARD ============ */
+.exercise-card{ scroll-margin-top:110px; }
+.exercise-card.panel-enter{ animation: panelFlipIn .5s cubic-bezier(.2,.75,.3,1); }
+@keyframes panelFlipIn{
+  0%{ opacity:0; transform:perspective(1200px) rotateY(-6deg) translateX(26px) scale(.97); }
+  100%{ opacity:1; transform:perspective(1200px) rotateY(0deg) translateX(0) scale(1); }
+}
+.exercise-title-row{ display:flex; align-items:baseline; gap:12px; margin-bottom:2px; }
+.exercise-number{
+  font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--accent-contrast); background:var(--accent); padding:3px 10px; border-radius:20px;
+}
+.exercise-card h2{ font-size:1.25rem; }
+.exercise-instructions{ color:var(--text-muted); font-style:italic; }
+.exercise-instructions-hu{ color:var(--primary); font-size:.92rem; background:var(--surface-alt); border-left:3px solid var(--accent); padding:10px 14px; border-radius:6px; }
+.exercise-instructions-hu.hidden{ display:none; }
+.exercise-instructions-hu .hu-label{ display:block; font-weight:700; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:6px; }
+.exercise-instructions-hu .hu-line{ margin-bottom:3px; line-height:1.5; }
+.exercise-instructions-hu .hu-line:last-child{ margin-bottom:0; }
+
+.items-wrap{ display:flex; flex-direction:column; gap:18px; margin-top:16px; }
+.item-row{ padding-bottom:16px; border-bottom:1px dashed var(--border); }
+.item-row:last-child{ border-bottom:none; padding-bottom:0; }
+.item-prompt{ margin-bottom:10px; line-height:1.6; }
+.item-letter{ font-weight:700; color:var(--primary); margin-right:4px; }
+.cue-word{ font-weight:700; letter-spacing:.04em; color:var(--text-muted); font-size:.85em; }
+
+.options-wrap{ display:flex; gap:10px; flex-wrap:wrap; }
+.option-chip{
+  display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:20px;
+  border:1.5px solid var(--border-strong); background:var(--surface); cursor:pointer; font-size:.92rem;
+  transition:transform .15s ease, box-shadow .15s ease; transform-style:preserve-3d;
+}
+.option-chip:has(input:not(:disabled)):hover{
+  transform:perspective(600px) rotateX(8deg) translateY(-2px);
+  box-shadow:var(--shadow-sm);
+}
+.option-chip input{ position:absolute; opacity:0; width:0; height:0; }
+.option-chip:has(input:checked){ background:var(--primary); border-color:var(--primary); color:var(--primary-contrast); }
+.option-chip:has(input:disabled){ cursor:not-allowed; }
+.option-chip.chip-correct{ background:var(--success) !important; border-color:var(--success) !important; color:#fff !important; }
+.option-chip.chip-incorrect{ background:var(--error) !important; border-color:var(--error) !important; color:#fff !important; }
+.option-letter{
+  display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+  background:var(--accent); color:var(--accent-contrast); font-size:.72rem; font-weight:800;
+}
+
+.select-input, .text-input{
+  font-family:var(--font-body); font-size:1rem; padding:9px 12px; border-radius:var(--radius-sm);
+  border:1.5px solid var(--border-strong); background:var(--surface); color:var(--text); min-width:170px;
+}
+.text-input{ min-width:140px; margin:0 4px; }
+.linked-blank{
+  display:inline-block; min-width:90px; padding:2px 4px; margin:0 4px;
+  border-bottom:2px dashed var(--border-strong); color:var(--text-muted);
+  font-style:italic; text-align:center;
+}
+.select-input:disabled, .text-input:disabled{ background:var(--surface-alt); color:var(--text-muted); }
+
+.matching-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; border-bottom:1px dashed var(--border); padding-bottom:14px; }
+.matching-row .item-prompt{ margin:0; min-width:160px; font-weight:600; }
+
+.item-row.is-correct .item-prompt .item-letter{ color:var(--success); }
+.item-row.is-incorrect .item-prompt .item-letter{ color:var(--error); }
+.item-row.is-correct{ animation: correctPulse .55s ease-out; }
+.item-row.is-incorrect{ animation: incorrectFlash .55s ease-out; }
+@keyframes correctPulse{
+  0%{ background:var(--success-bg); box-shadow:0 0 0 3px var(--success-border); border-radius:var(--radius-sm); }
+  100%{ background:transparent; box-shadow:0 0 0 0 transparent; }
+}
+@keyframes incorrectFlash{
+  0%{ background:var(--error-bg); box-shadow:0 0 0 3px var(--error-border); border-radius:var(--radius-sm); }
+  100%{ background:transparent; box-shadow:0 0 0 0 transparent; }
+}
+
+.reveal-box{ margin-top:10px; padding:10px 14px; border-radius:var(--radius-sm); background:var(--surface-alt); border-left:3px solid var(--border-strong); font-size:.92rem; animation: revealGrow .3s ease; }
+@keyframes revealGrow{ from{ opacity:0; transform:translateY(-4px) scaleY(.9); } to{ opacity:1; transform:none; } }
+.reveal-box.hidden{ display:none; }
+.reveal-line{ margin-bottom:4px; }
+.reveal-line:last-child{ margin-bottom:0; }
+.reveal-ok{ color:var(--success); font-weight:700; }
+.reveal-answer{ color:var(--error); font-weight:600; }
+.reveal-hu, .reveal-hu-task{ color:var(--primary); }
+.reveal-note{ color:var(--text-muted); }
+
+.exercise-footer{ display:flex; align-items:center; gap:16px; margin-top:20px; }
+.exercise-status{ position:relative; font-weight:700; font-size:.9rem; color:var(--success); }
+
+/* ============ SETTINGS PANEL ============ */
+.settings-panel{
+  position:fixed; top:70px; right:18px; width:300px; max-width:88vw; background:var(--surface);
+  border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+  padding:20px; z-index:60;
+}
+.settings-panel.hidden{ display:none; }
+.settings-title{ font-size:.9rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:10px; }
+.scheme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:22px; }
+.scheme-swatch{
+  display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:var(--radius-sm);
+  border:1.5px solid var(--border-strong); background:var(--surface-alt); cursor:pointer; font-size:.78rem; font-weight:600; color:var(--text);
+}
+.scheme-swatch.selected{ border-color:var(--primary); box-shadow:0 0 0 2px var(--primary) inset; }
+.swatch-dots{ display:flex; }
+.swatch-dots i{ width:14px; height:14px; border-radius:50%; display:inline-block; margin-right:-4px; border:1.5px solid var(--surface); }
+.font-list{ display:flex; flex-direction:column; gap:6px; }
+.font-option{
+  text-align:left; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border-strong);
+  background:var(--surface-alt); cursor:pointer; font-size:.9rem; color:var(--text);
+}
+.font-option.selected{ border-color:var(--primary); box-shadow:0 0 0 2px var(--primary) inset; }
+
+/* ============ HELP MODAL ============ */
+.help-overlay{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:rgba(10,14,26,0.55); backdrop-filter:blur(3px);
+}
+.help-overlay.hidden{ display:none; }
+.help-modal{
+  background:var(--surface); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+  width:100%; max-width:640px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden;
+}
+.help-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:18px 24px; border-bottom:1px solid var(--border); flex-shrink:0;
+}
+.help-head h2{ font-size:1.25rem; margin:0; }
+.help-close{
+  width:34px; height:34px; border-radius:50%; border:1.5px solid var(--border-strong); background:var(--surface-alt);
+  color:var(--text); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.help-close:hover{ background:var(--bg); }
+.help-body{ padding:20px 24px 28px; overflow-y:auto; }
+.help-section{ margin-bottom:22px; }
+.help-section:last-child{ margin-bottom:0; }
+.help-section p{ color:var(--text-muted); font-size:.94rem; }
+.help-section ul{ margin:0; padding-left:20px; color:var(--text); font-size:.94rem; }
+.help-section li{ margin-bottom:7px; line-height:1.5; }
+.help-section li:last-child{ margin-bottom:0; }
+.help-section-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.help-section-num{
+  width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--accent-contrast);
+  font-size:.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.help-section-title{ font-size:1rem; font-weight:700; margin:0; }
+
+/* ============ SUMMARY ============ */
+.summary-hero{ display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
+.score-ring{
+  width:140px; height:140px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  background:conic-gradient(var(--primary) calc(var(--pct)*1%), var(--border) 0);
+}
+.score-ring-inner{
+  width:110px; height:110px; border-radius:50%; background:var(--surface); display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.score-ring-inner .pct{ font-size:1.6rem; font-weight:800; color:var(--primary); }
+.score-ring-inner .lbl{ font-size:.68rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; }
+.summary-stats{ display:flex; gap:32px; flex-wrap:wrap; }
+.summary-stat .label{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
+.summary-stat .value{ font-size:1.4rem; font-weight:800; }
+
+table.summary-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+table.summary-table th, table.summary-table td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.92rem; }
+table.summary-table th{ color:var(--text-muted); text-transform:uppercase; font-size:.7rem; letter-spacing:.06em; }
+
+footer.app-footer{ text-align:center; color:var(--text-muted); font-size:.78rem; padding:20px; }
+
+/* ============ CELEBRATIONS ============ */
+.confetti-layer{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:9999; }
+.confetti-piece{
+  position:absolute; top:-16px; width:8px; height:14px; border-radius:2px;
+  animation-name:confettiFall; animation-timing-function:ease-in; animation-fill-mode:forwards;
+}
+@keyframes confettiFall{
+  0%{ transform:translate(0,0) rotate(0deg); opacity:1; }
+  100%{ transform:translate(var(--drift,0px),108vh) rotate(var(--rot,480deg)); opacity:.85; }
+}
+.sparkle-layer{ position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.sparkle-piece{
+  position:absolute; font-size:1.1rem; animation-name:sparkleFloat; animation-timing-function:ease-out;
+  animation-fill-mode:forwards; user-select:none;
+}
+@keyframes sparkleFloat{
+  0%{ transform:translateY(0) scale(.4) rotate(0deg); opacity:1; }
+  100%{ transform:translateY(-46px) scale(1.15) rotate(60deg); opacity:0; }
+}
+
+@media (max-width:640px){
+  main{ padding:20px 12px 60px; }
+  .card{ padding:18px 16px; }
+  #topbar{ padding:10px 14px; flex-wrap:wrap; row-gap:8px; }
+  .topbar-mid{ gap:14px; order:3; width:100%; justify-content:space-between; }
+  .settings-panel{ right:10px; left:10px; width:auto; }
+  .summary-hero{ justify-content:center; text-align:center; }
+}
+</style>
+</head>
+<body data-scheme="royal-blue" data-font="serif-classic">
+<div id="app">
+
+  <header id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-brand">Advanced Vocabulary Practice <span>EXAM MODE</span></div>
+    </div>
+    <div class="topbar-mid">
+      <div class="topbar-stat"><span class="label">Student</span><span class="value" id="topbarName">—</span></div>
+      <div class="topbar-stat"><span class="label">Time</span><span class="value" id="topbarTimer">00:00</span></div>
+      <div class="topbar-stat"><span class="label">Score</span><span class="value" id="topbarScore">Score: 0 / 0</span></div>
+    </div>
+    <div class="topbar-right"></div>
+  </header>
+
+  <button id="settingsToggle" class="icon-btn" aria-label="Open display settings" title="Display settings">⚙</button>
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-title">Colour scheme</div>
+    <div class="scheme-grid" id="schemeGrid">
+      <button class="scheme-swatch" data-scheme="royal-blue"><span class="swatch-dots"><i style="background:#24439E"></i><i style="background:#FFC734"></i></span>Royal Blue</button>
+      <button class="scheme-swatch" data-scheme="navy-lemon"><span class="swatch-dots"><i style="background:#0B2A63"></i><i style="background:#F5E400"></i></span>Navy &amp; Lemon</button>
+      <button class="scheme-swatch" data-scheme="cobalt-sun"><span class="swatch-dots"><i style="background:#1450E0"></i><i style="background:#FFB100"></i></span>Cobalt &amp; Sun</button>
+      <button class="scheme-swatch" data-scheme="midnight-blue"><span class="swatch-dots"><i style="background:#5B8DEF"></i><i style="background:#FFD23F"></i></span>Midnight (dark)</button>
+      <button class="scheme-swatch" data-scheme="steel-blue"><span class="swatch-dots"><i style="background:#57A0D4"></i><i style="background:#FFD447"></i></span>Steel Blue (dark)</button>
+    </div>
+    <div class="settings-title">Typeface</div>
+    <div class="font-list" id="fontList">
+      <button class="font-option" data-font="serif-classic" style="font-family:'Lora',serif;">Classic Serif — Lora</button>
+      <button class="font-option" data-font="serif-editorial" style="font-family:'Source Serif 4',serif;">Editorial Serif — Source Serif 4</button>
+      <button class="font-option" data-font="serif-elegant" style="font-family:'Playfair Display',serif;">Elegant Serif — Playfair &amp; PT Serif</button>
+      <button class="font-option" data-font="sans-modern" style="font-family:'Inter',sans-serif;">Modern Sans — Inter</button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- SCREEN 1: NAME -->
+    <section id="screen-name" class="screen active">
+      <div class="center-col">
+        <div class="eyebrow">Vocabulary &amp; Word Skills</div>
+        <h1 class="hero-title">Advanced Vocabulary Practice</h1>
+        <p class="hero-sub">Enter your name to begin. Your score and time will be recorded as you work.</p>
+        <div class="rule"></div>
+        <form id="nameForm" class="card" style="text-align:left;">
+          <label class="field-label" for="nameInput">Your name</label>
+          <input class="text-field" id="nameInput" type="text" placeholder="e.g. Kovács Anna" required autocomplete="off">
+          <div style="height:18px;"></div>
+          <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        </form>
+        <button type="button" id="helpBtn" class="btn btn-ghost btn-block" style="margin-top:12px;">❓ How this app works</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: UPLOAD -->
+    <section id="screen-upload" class="screen">
+      <div class="eyebrow">Step 2 of 2</div>
+      <h1 class="hero-title" style="font-size:1.6rem;">Load test files</h1>
+      <p class="hero-sub" style="margin-bottom:20px;">Upload one or more JSON test files provided by your teacher.</p>
+      <div class="card">
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">📄</div>
+          <div class="dz-text">Click to choose one or more files, or drag .json test files here</div>
+          <div class="dz-sub">Single-file upload still works exactly as before</div>
+        </div>
+        <input type="file" id="fileInput" accept="application/json,.json" multiple style="display:none;">
+
+        <div id="previewBox" class="preview-box hidden">
+          <h2 class="preview-title" id="previewTitle">—</h2>
+          <div class="preview-meta"><span id="previewSource"></span><span id="previewCount"></span></div>
+          <p id="previewInstructions" style="color:var(--text-muted);"></p>
+
+          <div id="exercisePicker" class="exercise-picker">
+            <div class="exercise-picker-head">
+              <span class="field-label" style="margin:0;">Choose which exercises to include</span>
+              <span class="exercise-picker-actions">
+                <button type="button" id="pickAllBtn" class="btn-link">Select all</button>
+                <button type="button" id="pickNoneBtn" class="btn-link">Select none</button>
+              </span>
+            </div>
+            <div id="exercisePickerList" class="exercise-picker-list"></div>
+          </div>
+
+          <button id="startTestBtn" class="btn btn-primary" disabled>Start test</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: TEST -->
+    <section id="screen-test" class="screen">
+      <div id="exerciseNav"></div>
+      <div id="exercisePager" class="exercise-pager">
+        <button id="prevExerciseBtn" type="button" class="btn btn-ghost">← Previous</button>
+        <span id="pagerLabel" class="pager-label">Exercise 1 of 1</span>
+        <button id="nextExerciseBtn" type="button" class="btn btn-ghost">Next →</button>
+      </div>
+      <div id="exercisesContainer"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button id="finishTestBtn" class="btn btn-accent">Finish test &amp; view summary</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <div class="eyebrow">Results</div>
+      <h1 class="hero-title" style="font-size:1.7rem;" id="summaryHeading">Test complete</h1>
+      <div class="card summary-hero">
+        <div class="score-ring" id="scoreRing" style="--pct:0;">
+          <div class="score-ring-inner">
+            <span class="pct" id="summaryPct">0%</span>
+            <span class="lbl">Score</span>
+          </div>
+        </div>
+        <div class="summary-stats">
+          <div class="summary-stat"><div class="label">Points</div><div class="value" id="summaryPoints">0 / 0</div></div>
+          <div class="summary-stat"><div class="label">Total time</div><div class="value" id="summaryTime">00:00</div></div>
+          <div class="summary-stat"><div class="label">Student</div><div class="value" id="summaryName" style="font-size:1.1rem;">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.05rem;">Breakdown by exercise</h2>
+        <table class="summary-table">
+          <thead><tr><th>Exercise</th><th>Score</th><th>Time reached</th></tr></thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button id="saveResultsBtn" class="btn btn-primary">💾 Save results as JSON</button>
+        <button id="newTestBtn" class="btn btn-ghost">Load another test</button>
+        <button id="newStudentBtn" class="btn btn-ghost">New student</button>
+      </div>
+    </section>
+
+  </main>
+  <footer class="app-footer">Advanced Vocabulary Practice — offline exam-style trainer</footer>
+</div>
+
+<div class="help-overlay hidden" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-modal">
+    <div class="help-head">
+      <h2 id="helpTitle">📖 How this app works</h2>
+      <button class="help-close" id="helpClose" type="button" aria-label="Close help">✕</button>
+    </div>
+    <div class="help-body">
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">i</span><h3 class="help-section-title">About this app</h3></div>
+        <p><b>Advanced Vocabulary Practice</b> is an offline, exam-style trainer for advanced-level English vocabulary and structure exercises. Enter your name, load one or more JSON test files prepared by your teacher, choose which exercises to work on, and go through them at your own pace. Your time and score are tracked as you go, and you can save a results file at the end.</p>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">01</span><h3 class="help-section-title">Getting started</h3></div>
+        <ul>
+          <li><b>Your name</b> — enter it on the first screen and press <b>Continue</b>. It's shown in the top bar and saved with your results.</li>
+          <li><b>Load test files</b> — click the dropzone (or drag files onto it) to choose one or more <code>.json</code> test files. A single file loads as usual; choosing several combines them into one batch, grouped by file in the exercise list below.</li>
+          <li><b>Choose which exercises to include</b> — every exercise is selected by default; untick any you want to skip, or use <b>Select all</b> / <b>Select none</b>.</li>
+          <li><b>Start test</b> — becomes active once at least one exercise is selected, and begins the timer.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">02</span><h3 class="help-section-title">Exercise types</h3></div>
+        <ul>
+          <li><b>Multiple choice</b> — pick one option from a set of chips.</li>
+          <li><b>Choice bank</b> — pick the right word for each gap from a shared dropdown word bank.</li>
+          <li><b>Fill in</b> — type the missing word(s) directly into the gap; a cue word in brackets shows the word to build your answer from, where given.</li>
+          <li><b>True / False</b> — decide whether a sentence's usage is correct or not.</li>
+          <li><b>Matching</b> — pair each item on the left with the correct match from a dropdown on the right.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">03</span><h3 class="help-section-title">Answering &amp; checking</h3></div>
+        <ul>
+          <li>Work through the items in an exercise, then press <b>Check answers</b> to grade that exercise. Once checked, its answers lock and can't be changed.</li>
+          <li>Correct items turn green, incorrect ones turn red, and a small panel below each wrong item reveals the correct answer.</li>
+          <li>Where the exercise provides them, Hungarian key-word hints and answer notes appear automatically once you check.</li>
+          <li>The exercise's nav pill turns green once it's been checked, so you can see at a glance what's left.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">04</span><h3 class="help-section-title">Moving around &amp; finishing</h3></div>
+        <ul>
+          <li><b>Exercise pills</b> at the top jump straight to any exercise; the current one is highlighted.</li>
+          <li><b>← Previous / Next →</b> step through exercises in order.</li>
+          <li>The timer pauses automatically the moment you check an exercise, and resumes as soon as you move to the next one — so thinking time over your results isn't counted against you.</li>
+          <li><b>Finish test &amp; view summary</b> checks any exercises you haven't checked yet and takes you to the results screen.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">05</span><h3 class="help-section-title">Results &amp; the top bar</h3></div>
+        <ul>
+          <li>The top bar (visible while testing and on the results screen) shows your name, elapsed time and running score.</li>
+          <li>The summary screen shows your overall percentage, points, total time, and a breakdown table per exercise.</li>
+          <li><b>💾 Save results as JSON</b> downloads a results file you can hand in to your teacher.</li>
+          <li><b>Load another test</b> keeps your name and returns to the upload screen; <b>New student</b> resets everything, including the name, for the next person.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <div class="help-section-head"><span class="help-section-num">06</span><h3 class="help-section-title">Appearance settings</h3></div>
+        <ul>
+          <li>The <b>⚙</b> button (top-right) opens colour scheme and typeface options.</li>
+          <li>Five colour schemes are available, including two dark themes.</li>
+          <li>Four typeface pairings are available, from classic serif to modern sans-serif.</li>
+          <li>Your choices apply instantly and stay in effect for the rest of the session.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const state = {
+    name: '',
+    test: null,
+    loadedFiles: [],
+    activeExercises: null,
+    results: {},
+    startTime: null,
+    timerId: null,
+    currentExerciseIndex: 0,
+    paused: false,
+    pauseStartedAt: null,
+    pausedAccumMs: 0
+  };
+
+  /* ---------- helpers ---------- */
+  function normText(s){
+    return (s === undefined || s === null ? '' : String(s))
+      .trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,!?;:"'`]/g,'');
+  }
+  function fmtTime(totalSeconds){
+    const h = Math.floor(totalSeconds/3600);
+    const m = Math.floor((totalSeconds%3600)/60);
+    const s = Math.floor(totalSeconds%60);
+    const pad = n => String(n).padStart(2,'0');
+    return h>0 ? (pad(h)+':'+pad(m)+':'+pad(s)) : (pad(m)+':'+pad(s));
+  }
+  function elapsedSeconds(){
+    if(!state.startTime) return 0;
+    const now = Date.now();
+    let paused = state.pausedAccumMs;
+    if(state.paused) paused += (now - state.pauseStartedAt);
+    return Math.floor((now - state.startTime - paused)/1000);
+  }
+  function escapeHtml(str){
+    return (str === undefined || str === null ? '' : String(str))
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      const t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function normalizeOption(opt){
+    if(typeof opt === 'string') return {label:null, text:opt};
+    return {label: opt.label || null, text: opt.text};
+  }
+
+  /* ---------- celebrations ---------- */
+  function celebrate(pieceCount){
+    pieceCount = pieceCount || 60;
+    const colors = ['var(--accent)','var(--primary)','var(--success)','#ffffff','var(--primary-dark)'];
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    for(let i=0;i<pieceCount;i++){
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = (Math.random()*100)+'%';
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--rot', (Math.random()*720-360)+'deg');
+      piece.style.setProperty('--drift', (Math.random()*220-110)+'px');
+      const dur = 1.6 + Math.random()*1.2;
+      const delay = Math.random()*0.5;
+      piece.style.animationDuration = dur+'s';
+      piece.style.animationDelay = delay+'s';
+      layer.appendChild(piece);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function(){ layer.remove(); }, 3200);
+  }
+  function sparkleBurst(anchorEl){
+    if(!anchorEl) return;
+    const layer = document.createElement('span');
+    layer.className = 'sparkle-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    anchorEl.style.position = anchorEl.style.position || 'relative';
+    const glyphs = ['✨','⭐','🌟'];
+    const count = 6;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('span');
+      s.className = 'sparkle-piece';
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = (i*16 - count*8)+'px';
+      s.style.top = '-6px';
+      s.style.animationDuration = (0.6+Math.random()*0.4)+'s';
+      s.style.animationDelay = (Math.random()*0.15)+'s';
+      layer.appendChild(s);
+    }
+    anchorEl.appendChild(layer);
+    setTimeout(function(){ layer.remove(); }, 1200);
+  }
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('topbar').classList.toggle('visible', id==='screen-test' || id==='screen-summary');
+  }
+
+  /* ---------- settings ---------- */
+  function applyScheme(scheme){
+    document.body.setAttribute('data-scheme', scheme);
+    document.querySelectorAll('.scheme-swatch').forEach(b=>b.classList.toggle('selected', b.dataset.scheme===scheme));
+  }
+  function applyFont(font){
+    document.body.setAttribute('data-font', font);
+    document.querySelectorAll('.font-option').forEach(b=>b.classList.toggle('selected', b.dataset.font===font));
+  }
+
+  /* ---------- name & upload ---------- */
+  function handleNameSubmit(e){
+    e.preventDefault();
+    const val = document.getElementById('nameInput').value.trim();
+    if(!val) return;
+    state.name = val;
+    document.getElementById('topbarName').textContent = val;
+    showScreen('screen-upload');
+  }
+
+  function readJsonFile(file){
+    return new Promise(function(resolve, reject){
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        try{
+          const data = JSON.parse(ev.target.result);
+          if(!data.exercises || !Array.isArray(data.exercises)){
+            throw new Error('The file is missing an "exercises" array.');
+          }
+          resolve({file:file, data:data});
+        }catch(err){
+          reject(new Error(file.name+': '+err.message));
+        }
+      };
+      reader.onerror = function(){
+        reject(new Error(file.name+': the file could not be read.'));
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  function loadFiles(fileList){
+    const files = Array.from(fileList || []);
+    if(files.length === 0) return;
+
+    Promise.all(files.map(readJsonFile)).then(function(loaded){
+      state.loadedFiles = loaded.map(function(entry){
+        const info = entry.data.testInfo || {};
+        return {
+          name: entry.file.name,
+          title: info.title || entry.file.name.replace(/\.json$/i, ''),
+          source: info.source || '',
+          exerciseCount: entry.data.exercises.length
+        };
+      });
+
+      if(loaded.length === 1){
+        state.test = loaded[0].data;
+        renderPreview(state.test);
+        return;
+      }
+
+      const combinedExercises = [];
+      const usedIds = new Set();
+
+      loaded.forEach(function(entry, fileIndex){
+        const info = entry.data.testInfo || {};
+        const fileTitle = info.title || entry.file.name.replace(/\.json$/i, '');
+
+        entry.data.exercises.forEach(function(ex, exerciseIndex){
+          const copy = Object.assign({}, ex);
+          const originalId = ex.id || ('exercise-'+(exerciseIndex+1));
+          let internalId = 'file'+(fileIndex+1)+'__'+originalId;
+          let suffix = 2;
+          while(usedIds.has(internalId)){
+            internalId = 'file'+(fileIndex+1)+'__'+originalId+'__'+suffix;
+            suffix += 1;
+          }
+          usedIds.add(internalId);
+
+          copy.id = internalId;
+          copy._originalExerciseId = originalId;
+          copy._batchFileIndex = fileIndex;
+          copy._batchFileName = entry.file.name;
+          copy._batchTestTitle = fileTitle;
+          combinedExercises.push(copy);
+        });
+      });
+
+      const uniqueSources = [];
+      state.loadedFiles.forEach(function(fileInfo){
+        if(fileInfo.source && uniqueSources.indexOf(fileInfo.source) === -1){
+          uniqueSources.push(fileInfo.source);
+        }
+      });
+
+      state.test = {
+        testInfo: {
+          title: 'Combined practice — '+loaded.length+' files',
+          source: uniqueSources.join(' · '),
+          instructions: 'Choose the exercises you want to include from the loaded JSON files.'
+        },
+        exercises: combinedExercises
+      };
+      renderPreview(state.test);
+    }).catch(function(err){
+      alert('The selected files could not be loaded as a batch.\n\n'+err.message);
+    });
+  }
+
+  function renderPreview(data){
+    const isBatch = state.loadedFiles.length > 1;
+    document.getElementById('previewBox').classList.remove('hidden');
+    document.getElementById('previewTitle').textContent = isBatch
+      ? (state.loadedFiles.length+' test files loaded')
+      : ((data.testInfo && data.testInfo.title) || 'Untitled test');
+    document.getElementById('previewSource').textContent = isBatch
+      ? ('Files: '+state.loadedFiles.map(function(fileInfo){ return fileInfo.name; }).join(', '))
+      : ((data.testInfo && data.testInfo.source) ? ('Source: '+data.testInfo.source) : '');
+    document.getElementById('previewCount').textContent = isBatch
+      ? (data.exercises.length+' exercises across '+state.loadedFiles.length+' files')
+      : (data.exercises.length + (data.exercises.length===1 ? ' exercise' : ' exercises'));
+    document.getElementById('previewInstructions').textContent = isBatch
+      ? 'Choose which exercises to include from each file.'
+      : ((data.testInfo && data.testInfo.instructions) || '');
+
+    const list = document.getElementById('exercisePickerList');
+    list.innerHTML = '';
+    let currentFileIndex = -1;
+
+    data.exercises.forEach(function(ex, i){
+      if(isBatch && ex._batchFileIndex !== currentFileIndex){
+        currentFileIndex = ex._batchFileIndex;
+        const fileInfo = state.loadedFiles[currentFileIndex];
+        const group = document.createElement('div');
+        group.className = 'exercise-picker-file';
+        const title = document.createElement('strong');
+        title.textContent = fileInfo.title;
+        const meta = document.createElement('span');
+        meta.textContent = fileInfo.name+' · '+fileInfo.exerciseCount+(fileInfo.exerciseCount===1 ? ' exercise' : ' exercises');
+        group.appendChild(title);
+        group.appendChild(meta);
+        list.appendChild(group);
+      }
+
+      const count = (ex.items || ex.pairs || []).length;
+      const row = document.createElement('div');
+      row.className = 'exercise-picker-item';
+      const cbId = 'pick-'+i;
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = cbId;
+      checkbox.value = ex.id;
+      checkbox.checked = true;
+      const label = document.createElement('label');
+      label.setAttribute('for', cbId);
+      label.textContent = ex.title || ('Exercise '+(i+1));
+      const countSpan = document.createElement('span');
+      countSpan.className = 'picker-count';
+      countSpan.textContent = count + (count===1 ? ' item' : ' items');
+      row.appendChild(checkbox);
+      row.appendChild(label);
+      row.appendChild(countSpan);
+      list.appendChild(row);
+    });
+
+    document.getElementById('startTestBtn').disabled = false;
+  }
+
+  /* ---------- building the test ---------- */
+  function getItemsForExercise(ex){
+    if(ex._items) return ex._items;
+    if(ex.type === 'matching'){
+      ex._items = (ex.pairs||[]).map((p,i)=>({id:'m'+i, left:p.left, right:p.right, leftHungarian:p.leftHungarian}));
+    } else {
+      ex._items = ex.items || [];
+    }
+    return ex._items;
+  }
+
+  function buildExerciseNav(){
+    const nav = document.getElementById('exerciseNav');
+    nav.innerHTML = '';
+    state.activeExercises.forEach((ex, i)=>{
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'nav-pill';
+      pill.textContent = ex.title || ('Exercise '+(i+1));
+      pill.addEventListener('click', ()=>{ showExerciseByIndex(i); });
+      ex._navPillEl = pill;
+      nav.appendChild(pill);
+    });
+  }
+
+  function buildExercises(){
+    const container = document.getElementById('exercisesContainer');
+    container.innerHTML = '';
+    state.activeExercises.forEach((ex, i)=>{
+      container.appendChild(buildExerciseCard(ex, i));
+    });
+  }
+
+  function buildExerciseCard(ex, index){
+    const items = getItemsForExercise(ex);
+    ex._rowEls = {};
+    ex._revealEls = {};
+
+    const card = document.createElement('section');
+    card.className = 'card exercise-card';
+    ex._cardEl = card;
+
+    const header = document.createElement('div');
+    header.className = 'exercise-header';
+    const titleRow = document.createElement('div');
+    titleRow.className = 'exercise-title-row';
+    titleRow.innerHTML = '<span class="exercise-number">Exercise '+(index+1)+'</span><h2>'+escapeHtml(ex.title || '')+'</h2>';
+    header.appendChild(titleRow);
+
+    if(ex.instructions){
+      const instr = document.createElement('p');
+      instr.className = 'exercise-instructions';
+      instr.innerHTML = ex.instructions;
+      header.appendChild(instr);
+    }
+    if(ex.instructionsHungarian){
+      const instrHu = document.createElement('div');
+      instrHu.className = 'exercise-instructions-hu hidden';
+      const entries = Array.isArray(ex.instructionsHungarian) ? ex.instructionsHungarian : [ex.instructionsHungarian];
+      let huHtml = '<span class="hu-label">🇭🇺 Key words in this task</span>';
+      entries.forEach(function(line){
+        huHtml += '<div class="hu-line">'+escapeHtml(line)+'</div>';
+      });
+      instrHu.innerHTML = huHtml;
+      ex._instrHuEl = instrHu;
+      header.appendChild(instrHu);
+    }
+    card.appendChild(header);
+
+    if(ex.type === 'matching' && (ex.leftLabel || ex.rightLabel)){
+      const labels = document.createElement('div');
+      labels.style.cssText = 'display:flex;gap:18px;color:var(--text-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-top:10px;';
+      labels.innerHTML = '<span style="min-width:160px;">'+escapeHtml(ex.leftLabel||'Item')+'</span><span>'+escapeHtml(ex.rightLabel||'Match')+'</span>';
+      card.appendChild(labels);
+    }
+
+    const itemsWrap = document.createElement('div');
+    itemsWrap.className = 'items-wrap';
+    items.forEach(item=>{
+      const row = buildItemRow(ex, item);
+      ex._rowEls[item.id] = row;
+      itemsWrap.appendChild(row);
+    });
+    card.appendChild(itemsWrap);
+
+    const footer = document.createElement('div');
+    footer.className = 'exercise-footer';
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.className = 'btn btn-primary';
+    checkBtn.textContent = 'Check answers';
+    checkBtn.addEventListener('click', ()=>checkExercise(ex));
+    ex._checkBtnEl = checkBtn;
+    footer.appendChild(checkBtn);
+    const statusSpan = document.createElement('span');
+    statusSpan.className = 'exercise-status';
+    ex._statusEl = statusSpan;
+    footer.appendChild(statusSpan);
+    card.appendChild(footer);
+
+    return card;
+  }
+
+  function buildItemRow(ex, item){
+    const row = document.createElement('div');
+    row.className = 'item-row';
+
+    if(ex.type === 'matching'){
+      row.classList.add('matching-row');
+      const promptEl = document.createElement('div');
+      promptEl.className = 'item-prompt';
+      promptEl.textContent = item.left;
+      row.appendChild(promptEl);
+
+      const select = document.createElement('select');
+      select.className = 'select-input';
+      const shuffled = ex._shuffledRights || (ex._shuffledRights = shuffle(Array.from(new Set(ex.pairs.map(p=>p.right)))));
+      let optHtml = '<option value="">— match —</option>';
+      shuffled.forEach(r=>{ optHtml += '<option value="'+escapeHtml(r)+'">'+escapeHtml(r)+'</option>'; });
+      select.innerHTML = optHtml;
+      row.appendChild(select);
+
+      const reveal = document.createElement('div');
+      reveal.className = 'reveal-box hidden';
+      ex._revealEls[item.id] = reveal;
+      row.appendChild(reveal);
+      return row;
+    }
+
+    const promptEl = document.createElement('div');
+    promptEl.className = 'item-prompt';
+
+    if(ex.type === 'choice-bank'){
+      promptEl.innerHTML = '<span class="item-letter">'+escapeHtml(item.id)+')</span> ' + (item.prompt||'');
+      row.appendChild(promptEl);
+      const select = document.createElement('select');
+      select.className = 'select-input';
+      let optHtml = '<option value="">— choose —</option>';
+      (ex.wordBank||[]).forEach(w=>{ optHtml += '<option value="'+escapeHtml(w)+'">'+escapeHtml(w)+'</option>'; });
+      select.innerHTML = optHtml;
+      row.appendChild(select);
+    }
+    else if(ex.type === 'multiple-choice'){
+      promptEl.innerHTML = '<span class="item-letter">'+escapeHtml(item.id)+')</span> ' + (item.prompt||'');
+      row.appendChild(promptEl);
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'options-wrap';
+      const groupName = 'grp'+Math.random().toString(36).slice(2);
+      (item.options||[]).forEach(opt=>{
+        const norm = normalizeOption(opt);
+        const label = document.createElement('label');
+        label.className = 'option-chip';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = groupName;
+        input.value = norm.label || norm.text;
+        label.appendChild(input);
+        if(norm.label){
+          const l = document.createElement('span');
+          l.className = 'option-letter';
+          l.textContent = norm.label;
+          label.appendChild(l);
+        }
+        const t = document.createElement('span');
+        t.className = 'option-text';
+        t.textContent = norm.text;
+        label.appendChild(t);
+        optsWrap.appendChild(label);
+      });
+      row.appendChild(optsWrap);
+    }
+    else if(ex.type === 'fill-in'){
+      const letterSpan = '<span class="item-letter">'+escapeHtml(item.id)+')</span> ';
+      const parts = (item.prompt||'').split('___');
+      let html = letterSpan;
+      let blankCount = 0;
+      parts.forEach((part,pi)=>{
+        html += part;
+        if(pi < parts.length-1){
+          if(blankCount === 0){
+            html += '<input type="text" class="text-input" autocomplete="off" spellcheck="false">';
+          } else {
+            html += '<span class="linked-blank">&hellip;</span>';
+          }
+          blankCount++;
+        }
+      });
+      if(item.cueWord){
+        html += ' <span class="cue-word">('+escapeHtml(item.cueWord)+')</span>';
+      }
+      promptEl.innerHTML = html;
+      row.appendChild(promptEl);
+
+      if(blankCount > 1){
+        const mainInput = promptEl.querySelector('input.text-input');
+        const mirrors = promptEl.querySelectorAll('.linked-blank');
+        if(mainInput && mirrors.length){
+          mainInput.addEventListener('input', function(){
+            const val = mainInput.value.trim() ? mainInput.value : '\u2026';
+            mirrors.forEach(function(m){ m.textContent = val; });
+          });
+        }
+      }
+    }
+    else if(ex.type === 'true-false'){
+      promptEl.innerHTML = '<span class="item-letter">'+escapeHtml(item.id)+')</span> ' + (item.prompt||'');
+      row.appendChild(promptEl);
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'options-wrap tf-wrap';
+      const groupName = 'grp'+Math.random().toString(36).slice(2);
+      const trueLabel = ex.trueLabel || 'Correct usage';
+      const falseLabel = ex.falseLabel || 'Incorrect usage';
+      [['true',trueLabel],['false',falseLabel]].forEach(pair=>{
+        const label = document.createElement('label');
+        label.className = 'option-chip';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = groupName;
+        input.value = pair[0];
+        label.appendChild(input);
+        const t = document.createElement('span');
+        t.className = 'option-text';
+        t.textContent = pair[1];
+        label.appendChild(t);
+        optsWrap.appendChild(label);
+      });
+      row.appendChild(optsWrap);
+    }
+    else{
+      promptEl.textContent = 'Unsupported exercise item type.';
+      row.appendChild(promptEl);
+    }
+
+    const reveal = document.createElement('div');
+    reveal.className = 'reveal-box hidden';
+    ex._revealEls[item.id] = reveal;
+    row.appendChild(reveal);
+
+    return row;
+  }
+
+  function showExerciseByIndex(index){
+    const total = state.activeExercises.length;
+    if(index < 0 || index >= total) return;
+    state.currentExerciseIndex = index;
+    state.activeExercises.forEach((ex, i)=>{
+      if(ex._cardEl) ex._cardEl.style.display = (i===index) ? '' : 'none';
+      if(ex._navPillEl) ex._navPillEl.classList.toggle('active', i===index);
+    });
+    const current = state.activeExercises[index];
+    if(current._cardEl){
+      current._cardEl.classList.remove('panel-enter');
+      void current._cardEl.offsetWidth; /* restart the entrance animation each time */
+      current._cardEl.classList.add('panel-enter');
+    }
+    document.getElementById('pagerLabel').textContent =
+      'Exercise '+(index+1)+' of '+total+(current.title ? (' — '+current.title) : '');
+    document.getElementById('prevExerciseBtn').disabled = (index===0);
+    document.getElementById('nextExerciseBtn').disabled = (index===total-1);
+  }
+
+  /* ---------- grading ---------- */
+  function checkExercise(ex){
+    if(state.results[ex.id]) return;
+    const items = getItemsForExercise(ex);
+    let score = 0, possible = 0;
+    const itemResults = {};
+
+    items.forEach(item=>{
+      const points = item.points || 1;
+      possible += points;
+      const row = ex._rowEls[item.id];
+      let userAnswer = '', correct = false;
+
+      if(ex.type === 'choice-bank'){
+        const sel = row.querySelector('select');
+        userAnswer = sel ? sel.value : '';
+        correct = !!userAnswer && normText(userAnswer) === normText(item.answer);
+        if(sel) sel.disabled = true;
+      }
+      else if(ex.type === 'multiple-choice'){
+        const checked = row.querySelector('input[type="radio"]:checked');
+        userAnswer = checked ? checked.value : '';
+        correct = !!userAnswer && normText(userAnswer) === normText(item.answer);
+        row.querySelectorAll('input[type="radio"]').forEach(function(r){
+          r.disabled = true;
+          const chip = r.closest('.option-chip');
+          if(!chip) return;
+          if(normText(r.value) === normText(item.answer)) chip.classList.add('chip-correct');
+          else if(!correct && userAnswer && normText(r.value) === normText(userAnswer)) chip.classList.add('chip-incorrect');
+        });
+      }
+      else if(ex.type === 'true-false'){
+        const checked = row.querySelector('input[type="radio"]:checked');
+        userAnswer = checked ? checked.value : '';
+        correct = userAnswer !== '' && (userAnswer === 'true') === (item.answer === true);
+        const correctVal = item.answer === true ? 'true' : 'false';
+        row.querySelectorAll('input[type="radio"]').forEach(function(r){
+          r.disabled = true;
+          const chip = r.closest('.option-chip');
+          if(!chip) return;
+          if(r.value === correctVal) chip.classList.add('chip-correct');
+          else if(!correct && userAnswer && r.value === userAnswer) chip.classList.add('chip-incorrect');
+        });
+      }
+      else if(ex.type === 'fill-in'){
+        const inputs = row.querySelectorAll('input.text-input');
+        const accepted = item.acceptableAnswers || (item.answer ? [item.answer] : []);
+        if(inputs.length <= 1){
+          const input = inputs[0];
+          userAnswer = input ? input.value : '';
+          correct = accepted.some(a=>normText(a) === normText(userAnswer));
+        } else {
+          /* Some items (e.g. one word completing several collocations) have more
+             than one blank. Every blank must independently match an accepted answer. */
+          const values = Array.from(inputs).map(i=>i.value);
+          userAnswer = values.join(' / ');
+          correct = values.every(v => v.trim() !== '' && accepted.some(a=>normText(a) === normText(v)));
+        }
+        inputs.forEach(function(i){ i.disabled = true; });
+      }
+      else if(ex.type === 'matching'){
+        const sel = row.querySelector('select');
+        userAnswer = sel ? sel.value : '';
+        correct = !!userAnswer && normText(userAnswer) === normText(item.right);
+        if(sel) sel.disabled = true;
+      }
+
+      if(correct) score += points;
+      itemResults[item.id] = {correct: !!correct, userAnswer: userAnswer, points: points, earned: correct?points:0};
+
+      row.classList.add(correct ? 'is-correct' : 'is-incorrect');
+      const reveal = ex._revealEls[item.id];
+      if(reveal){
+        let html = '';
+        if(!correct){
+          let correctDisplay;
+          if(ex.type === 'matching') correctDisplay = item.right;
+          else if(ex.type === 'true-false') correctDisplay = item.answer ? (ex.trueLabel||'Correct usage') : (ex.falseLabel||'Incorrect usage');
+          else correctDisplay = item.answer || (item.acceptableAnswers && item.acceptableAnswers[0]) || '';
+          html += '<div class="reveal-line reveal-answer">✗ Correct answer: <strong>'+escapeHtml(correctDisplay)+'</strong></div>';
+        } else {
+          html += '<div class="reveal-line reveal-ok">✓ Correct</div>';
+        }
+        if(item.answerHungarian){
+          html += '<div class="reveal-line reveal-hu">🇭🇺 '+escapeHtml(item.answerHungarian)+'</div>';
+        }
+        if(item.taskHungarian){
+          const th = item.taskHighlight ? ('<em>'+escapeHtml(item.taskHighlight)+'</em> — ') : '';
+          html += '<div class="reveal-line reveal-hu-task">🇭🇺 '+th+escapeHtml(item.taskHungarian)+'</div>';
+        }
+        if(ex.type === 'true-false' && item.answer === false && item.noteIfFalse){
+          html += '<div class="reveal-line reveal-note">Suggested alternative: <strong>'+escapeHtml(item.noteIfFalse)+'</strong></div>';
+        }
+        if(item.leftHungarian){
+          html += '<div class="reveal-line reveal-hu">🇭🇺 '+escapeHtml(item.leftHungarian)+'</div>';
+        }
+        reveal.innerHTML = html;
+        reveal.classList.remove('hidden');
+      }
+    });
+
+    const checkedAt = elapsedSeconds();
+    state.results[ex.id] = {score:score, possible:possible, checkedAt:checkedAt, itemResults:itemResults, title: ex.title || ex.id};
+
+    if(ex._statusEl) ex._statusEl.textContent = 'Checked — '+score+' / '+possible;
+    if(ex._navPillEl) ex._navPillEl.classList.add('checked');
+    if(ex._instrHuEl) ex._instrHuEl.classList.remove('hidden');
+    if(ex._checkBtnEl){ ex._checkBtnEl.disabled = true; ex._checkBtnEl.textContent = 'Checked'; }
+    if(possible > 0 && score === possible && ex._statusEl){ sparkleBurst(ex._statusEl); }
+
+    pauseTimer();
+    updateRunningScore();
+  }
+
+  function updateRunningScore(){
+    let score=0, possible=0;
+    Object.values(state.results).forEach(r=>{ score+=r.score; possible+=r.possible; });
+    document.getElementById('topbarScore').textContent = 'Score: '+score+' / '+possible;
+  }
+
+  /* ---------- test lifecycle ---------- */
+  function startTest(){
+    const checkedIds = Array.from(document.querySelectorAll('#exercisePickerList input[type="checkbox"]:checked')).map(function(cb){ return cb.value; });
+    state.activeExercises = state.test.exercises.filter(function(ex){ return checkedIds.indexOf(ex.id) !== -1; });
+    if(state.activeExercises.length === 0){
+      alert('Please select at least one exercise to work on.');
+      return;
+    }
+    buildExerciseNav();
+    buildExercises();
+    state.results = {};
+    state.startTime = Date.now();
+    state.paused = false;
+    state.pauseStartedAt = null;
+    state.pausedAccumMs = 0;
+    document.getElementById('topbarScore').textContent = 'Score: 0 / 0';
+    startTimerDisplay();
+    showScreen('screen-test');
+    showExerciseByIndex(0);
+  }
+
+  function startTimerDisplay(){
+    if(state.timerId) clearInterval(state.timerId);
+    updateTimerDisplay();
+    state.timerId = setInterval(updateTimerDisplay, 1000);
+  }
+  function updateTimerDisplay(){
+    document.getElementById('topbarTimer').textContent = fmtTime(elapsedSeconds());
+  }
+  function pauseTimer(){
+    if(state.paused || !state.startTime) return;
+    state.paused = true;
+    state.pauseStartedAt = Date.now();
+    if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+    document.getElementById('topbarTimer').textContent = fmtTime(elapsedSeconds()) + ' \u23F8';
+  }
+  function resumeTimer(){
+    if(!state.paused) return;
+    state.pausedAccumMs += (Date.now() - state.pauseStartedAt);
+    state.paused = false;
+    state.pauseStartedAt = null;
+    startTimerDisplay();
+  }
+
+  function finishTest(){
+    state.activeExercises.forEach(ex=>{
+      if(!state.results[ex.id]) checkExercise(ex);
+    });
+    if(state.timerId) clearInterval(state.timerId);
+    const totalTime = elapsedSeconds();
+    renderSummary(totalTime);
+    showScreen('screen-summary');
+  }
+
+  function renderSummary(totalTime){
+    let score=0, possible=0;
+    document.getElementById('summaryName').textContent = state.name;
+    document.getElementById('summaryTime').textContent = fmtTime(totalTime);
+    const tbody = document.getElementById('summaryTableBody');
+    tbody.innerHTML = '';
+    state.activeExercises.forEach(ex=>{
+      const r = state.results[ex.id];
+      if(!r) return;
+      score += r.score; possible += r.possible;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>'+escapeHtml(r.title)+'</td><td>'+r.score+' / '+r.possible+'</td><td>'+fmtTime(r.checkedAt)+'</td>';
+      tbody.appendChild(tr);
+    });
+    const pct = possible>0 ? Math.round((score/possible)*100) : 0;
+    document.getElementById('summaryPoints').textContent = score+' / '+possible;
+    document.getElementById('summaryPct').textContent = pct+'%';
+    document.getElementById('scoreRing').style.setProperty('--pct', pct);
+    document.getElementById('summaryHeading').textContent = 'Test complete — ' + ((state.test.testInfo && state.test.testInfo.title) || '');
+    if(pct >= 80) setTimeout(function(){ celebrate(70); }, 150);
+    else if(pct >= 50) setTimeout(function(){ celebrate(28); }, 150);
+  }
+
+  function saveResults(){
+    let score=0, possible=0;
+    const exercises = [];
+    const detailed = [];
+    state.activeExercises.forEach(ex=>{
+      const r = state.results[ex.id];
+      if(!r) return;
+      score += r.score; possible += r.possible;
+      exercises.push({id: ex.id, title: r.title, score: r.score, possible: r.possible, checkedAtSeconds: r.checkedAt});
+      Object.keys(r.itemResults).forEach(itemId=>{
+        const ir = r.itemResults[itemId];
+        detailed.push({exerciseId: ex.id, itemId: itemId, correct: ir.correct, userAnswer: ir.userAnswer, points: ir.points, earned: ir.earned});
+      });
+    });
+    const totalTime = elapsedSeconds();
+    const payload = {
+      studentName: state.name,
+      testTitle: (state.test.testInfo && state.test.testInfo.title) || '',
+      testSource: (state.test.testInfo && state.test.testInfo.source) || '',
+      dateISO: new Date().toISOString(),
+      totalTimeSeconds: totalTime,
+      totalTimeFormatted: fmtTime(totalTime),
+      totalScore: score,
+      totalPossible: possible,
+      percentage: possible>0 ? Math.round((score/possible)*100) : 0,
+      uploadedFiles: state.loadedFiles.map(function(fileInfo){
+        return {
+          name: fileInfo.name,
+          title: fileInfo.title,
+          source: fileInfo.source,
+          exerciseCount: fileInfo.exerciseCount
+        };
+      }),
+      exercises: exercises,
+      detailed: detailed
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeName = (state.name||'student').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
+    const stamp = new Date().toISOString().replace(/[:.]/g,'-');
+    a.href = url;
+    a.download = 'results_'+safeName+'_'+stamp+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function resetTestState(){
+    state.test = null;
+    state.loadedFiles = [];
+    state.activeExercises = null;
+    state.results = {};
+    state.startTime = null;
+    state.paused = false;
+    state.pauseStartedAt = null;
+    state.pausedAccumMs = 0;
+    if(state.timerId) clearInterval(state.timerId);
+    document.getElementById('previewBox').classList.add('hidden');
+    document.getElementById('startTestBtn').disabled = true;
+    document.getElementById('fileInput').value = '';
+    document.getElementById('exercisePickerList').innerHTML = '';
+  }
+
+  /* ---------- wiring ---------- */
+  document.addEventListener('DOMContentLoaded', function(){
+    applyScheme('royal-blue');
+    applyFont('serif-classic');
+
+    document.getElementById('settingsToggle').addEventListener('click', function(){
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.scheme-swatch').forEach(function(btn){
+      btn.addEventListener('click', function(){ applyScheme(btn.dataset.scheme); });
+    });
+    document.querySelectorAll('.font-option').forEach(function(btn){
+      btn.addEventListener('click', function(){ applyFont(btn.dataset.font); });
+    });
+
+    document.getElementById('nameForm').addEventListener('submit', handleNameSubmit);
+
+    document.getElementById('helpBtn').addEventListener('click', function(){
+      document.getElementById('helpOverlay').classList.remove('hidden');
+    });
+    document.getElementById('helpClose').addEventListener('click', function(){
+      document.getElementById('helpOverlay').classList.add('hidden');
+    });
+    document.getElementById('helpOverlay').addEventListener('click', function(e){
+      if(e.target.id === 'helpOverlay') document.getElementById('helpOverlay').classList.add('hidden');
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') document.getElementById('helpOverlay').classList.add('hidden');
+    });
+
+    document.getElementById('fileInput').addEventListener('change', function(e){
+      if(e.target.files && e.target.files.length) loadFiles(e.target.files);
+    });
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('click', function(){ document.getElementById('fileInput').click(); });
+    dz.addEventListener('dragover', function(e){ e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', function(){ dz.classList.remove('drag'); });
+    dz.addEventListener('drop', function(e){
+      e.preventDefault();
+      dz.classList.remove('drag');
+      if(e.dataTransfer.files && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files);
+    });
+
+    document.getElementById('startTestBtn').addEventListener('click', startTest);
+    document.getElementById('pickAllBtn').addEventListener('click', function(){
+      document.querySelectorAll('#exercisePickerList input[type="checkbox"]').forEach(function(cb){ cb.checked = true; });
+    });
+    document.getElementById('pickNoneBtn').addEventListener('click', function(){
+      document.querySelectorAll('#exercisePickerList input[type="checkbox"]').forEach(function(cb){ cb.checked = false; });
+    });
+    document.getElementById('finishTestBtn').addEventListener('click', finishTest);
+    document.getElementById('prevExerciseBtn').addEventListener('click', function(){
+      showExerciseByIndex(state.currentExerciseIndex-1);
+    });
+    document.getElementById('nextExerciseBtn').addEventListener('click', function(){
+      resumeTimer();
+      showExerciseByIndex(state.currentExerciseIndex+1);
+    });
+    document.getElementById('saveResultsBtn').addEventListener('click', saveResults);
+    document.getElementById('newTestBtn').addEventListener('click', function(){
+      resetTestState();
+      showScreen('screen-upload');
+    });
+    document.getElementById('newStudentBtn').addEventListener('click', function(){
+      resetTestState();
+      state.name = '';
+      document.getElementById('nameInput').value = '';
+      showScreen('screen-name');
+    });
+  });
+})();
+</script>
+</body>
+</html>
